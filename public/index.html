@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10282c">
+  <title>Trail Alert | 近くの発車案内</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/trail-icon-192.png">
+  <link rel="icon" href="/trail-icon-192.png">
+  <link rel="stylesheet" href="/style.css?v=6">
+  <script src="/app.js?v=8" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/trail-icon-192.png" width="34" height="34" alt=""> Trail Alert</a>
+      <button class="quiet" id="history-open" type="button">検索履歴</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="eyebrow"><span></span> 電車・バスの時刻表</p>
+      <h1>近くの発車案内</h1>
+      <p>今いる場所から、次の発車まで。</p>
+    </div>
+    <form id="settings" class="panel">
+      <fieldset>
+        <legend>検索対象</legend>
+        <div class="choices">
+          <label><input id="rail" type="checkbox" checked> 電車</label>
+          <label><input id="bus" type="checkbox" checked> バス</label>
+        </div>
+      </fieldset>
+      <div class="radius">
+        <label for="radius">検索半径</label>
+        <div><input id="radius" type="number" min="50" max="10000" step="1" value="800" required inputmode="numeric"><span>m</span></div>
+      </div>
+      <button class="primary" id="locate" type="submit">現在地で検索</button>
+    </form>
+    <form id="station-search" class="station-search">
+      <label for="station-name">駅名で検索</label>
+      <div><input id="station-name" type="search" maxlength="80" required autocomplete="off"><button class="quiet" type="submit">駅を探す</button></div>
+    </form>
+    <p class="coverage">駅は全国のデータから検索します。発車案内は公開時刻表を接続済みの路線で使えます。</p>
+
+    <section aria-labelledby="results-title">
+      <div class="section-head"><h2 id="results-title">駅・バス停</h2><span id="result-count"></span></div>
+      <p id="status" role="status"></p>
+      <div id="results"></div>
+    </section>
+    <footer id="credits">
+      <p>駅の位置は<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2022.html">国土交通省「国土数値情報（鉄道データ・2022年度）」</a>を加工して使用</p>
+      <p>時刻表に基づく予定時刻</p>
+      <p>公開時刻表の提供元 <a href="https://gtfs-data.jp/search?agencyId=isetetu">伊勢鉄道</a>・<a href="https://www.city.daito.lg.jp/site/kokyokotsu/68741.html">大東市</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>、検索・表示用に加工）</p>
+    </footer>
+  </main>
+  <dialog id="history">
+    <div class="section-head"><h2>検索履歴</h2><button class="quiet" id="history-close" type="button">閉じる</button></div>
+    <div id="history-list"></div>
+    <button class="text-button" id="history-clear" type="button">履歴を消去</button>
+  </dialog>
+</body>
+</html>
